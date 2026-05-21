@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Conversation — Adult Learner Guide</title>
+<style>
+:root{
+  --bg:#f8f6f1;--surface:#fff;--border:#e6e2d9;--text:#1c1a17;--muted:#7a7267;
+  --teal:#1a6b6b;--navy:#2c3e6b;--coral:#c4453a;--amber:#c47c20;--sage:#3a6b4a;
+  --tag:#eeebe3;--swap-from:#fce8e8;--swap-to:#e6f4eb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+
+/* HEADER */
+header{background:var(--teal);color:#fff;padding:40px 40px 28px}
+header h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+header p{opacity:.7;font-size:13px;margin-top:5px}
+.header-tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.htag{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:.6px}
+
+/* MAIN NAV */
+nav.main-nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 40px;display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:20}
+.tab-btn{padding:13px 20px;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-size:13px;white-space:nowrap;font-family:inherit;font-weight:500;transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:700}
+
+/* INNER NAV (sub-tabs) */
+.inner-nav{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:28px;overflow-x:auto}
+.inner-btn{padding:9px 16px;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-size:13px;white-space:nowrap;font-family:inherit;transition:color .15s,border-color .15s}
+.inner-btn.active{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
+
+main{max-width:1080px;margin:0 auto;padding:36px 40px 80px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.inner-panel{display:none}.inner-panel.active{display:block}
+
+/* SECTION */
+.sec{margin-bottom:44px}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:12px;font-weight:700;color:var(--muted);margin:20px 0 10px;text-transform:uppercase;letter-spacing:.8px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px}
+th{background:#f2efe8;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:9px 14px;text-align:left}
+td{padding:9px 14px;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+tr:hover td{background:#faf9f5}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.bg{background:#daf0e0;color:var(--sage)}
+.br{background:#f8d7da;color:var(--coral)}
+.bb{background:#dce8f7;color:var(--navy)}
+.bt{background:#d4eded;color:var(--teal)}
+.bo{background:#fde8c5;color:var(--amber)}
+.note{font-size:13px;color:var(--muted);margin-top:8px;padding-left:10px;border-left:2px solid var(--border)}
+code{font-family:'SF Mono','Fira Code',monospace;background:var(--tag);padding:2px 6px;border-radius:4px;font-size:12px}
+
+/* DIALOGUE */
+.dialogue{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px 28px}
+.d-line{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.d-line:last-child{margin-bottom:0}
+.d-speaker{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;min-width:72px;padding-top:2px;flex-shrink:0}
+.d-speaker.s{color:var(--teal)}
+.d-speaker.g{color:var(--navy)}
+.d-speaker.b{color:var(--amber)}
+.d-speaker.c{color:var(--coral)}
+.d-text{font-size:14px;line-height:1.7}
+.d-hl{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:600;color:#7a5200}
+.d-note{font-size:11px;color:var(--muted);display:block;margin-top:3px;font-style:italic}
+
+/* SCRIPT */
+.script-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:28px 32px;font-size:15px;line-height:2}
+.script-box p{margin-bottom:12px}
+.script-box p:last-child{margin-bottom:0}
+.stag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:var(--tag);color:var(--muted);padding:2px 7px;border-radius:4px;margin-right:6px}
+.s-hl{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:600;color:#7a5200}
+.s-blue{background:#d4edff;border-radius:3px;padding:1px 4px;font-weight:600;color:#1a3a5c}
+.timer{background:var(--tag);border-radius:6px;padding:9px 14px;font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;background:var(--coral);border-radius:50%;flex-shrink:0}
+
+/* VOCAB SWAPS */
+.swap-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.swap-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.swap-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.swap-row:last-child{margin-bottom:0}
+.from{background:var(--swap-from);color:var(--coral);border-radius:6px;padding:5px 12px;font-size:13px;min-width:180px;line-height:1.5}
+.arr{color:#ccc;font-size:16px;padding-top:3px;flex-shrink:0}
+.to{background:var(--swap-to);color:var(--sage);border-radius:6px;padding:5px 12px;font-size:13px;flex:1;line-height:1.5}
+
+/* MENU */
+.menu-section{margin-bottom:28px}
+.menu-section h4{font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #f0ede5}
+.menu-item:last-child{border-bottom:none}
+.mi-name{font-weight:600;font-size:14px}
+.mi-desc{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* COFFEE CARDS */
+.coffee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:20px}
+.coffee-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.coffee-card img{width:100%;height:180px;object-fit:cover;background:#f0ede5}
+.coffee-info{padding:14px 16px}
+.coffee-name{font-weight:700;font-size:14px;margin-bottom:4px}
+.coffee-origin{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.coffee-notes{font-size:12px;color:var(--text);margin-bottom:8px;line-height:1.5}
+.coffee-tags{display:flex;flex-wrap:wrap;gap:4px}
+.roast-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+.roast-ul{background:#d4edff;color:#1a3a5c}
+.roast-l{background:#daf0e0;color:#2d6a4f}
+.roast-m{background:#fde8c5;color:#7a4c10}
+.roast-d{background:#f0e4d4;color:#6b3a1f}
+.roast-ed{background:#f0dada;color:#6b1f1f}
+
+/* VOCAB TABLE with POS */
+.pos{font-size:11px;font-weight:700;color:var(--amber);margin-left:6px;font-style:italic}
+
+/* FILL-IN */
+.fill-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px 28px;font-size:15px;line-height:2.2}
+.fill-box p{margin-bottom:8px}
+.blank{display:inline-block;border-bottom:2px solid var(--teal);min-width:100px;margin:0 4px}
+
+/* PATTERN */
+.pattern-row{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
+.pattern-row:last-child{border-bottom:none}
+.pfm{font-family:'SF Mono','Fira Code',monospace;font-size:12px;color:var(--navy);min-width:240px;line-height:1.5}
+.pex{font-size:13px;color:var(--muted);font-style:italic}
+.fill{color:var(--coral);font-weight:700}
+
+@media(max-width:720px){
+  header,main{padding-left:20px;padding-right:20px}
+  nav.main-nav{padding:0 16px}
+  .two,.three,.card-grid,.coffee-grid{grid-template-columns:1fr}
+  .swap-row{flex-direction:column}
+  .from{min-width:unset;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>English Conversation Guide</h1>
+  <p>Native speaker expressions · Real vocabulary · Adult learners</p>
+  <div class="header-tags">
+    <span class="htag">Unit 01 — Self Introduction</span>
+    <span class="htag">Unit 02 — At a Restaurant</span>
+    <span class="htag">Unit 03 — At a Café</span>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <button class="tab-btn active" onclick="showTab('u1',this)">🗣 Self Introduction</button>
+  <button class="tab-btn" onclick="showTab('u2',this)">🍽 Restaurant</button>
+  <button class="tab-btn" onclick="showTab('u3',this)">☕ Café</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════
+     UNIT 1 — SELF INTRODUCTION
+═══════════════════════════════════════ -->
+<div id="u1" class="tab-panel active">
+  <div class="inner-nav">
+    <button class="inner-btn active" onclick="showInner('u1','s1',this)">Script</button>
+    <button class="inner-btn" onclick="showInner('u1','s2',this)">Sentence Patterns</button>
+    <button class="inner-btn" onclick="showInner('u1','s3',this)">Vocab Upgrade</button>
+    <button class="inner-btn" onclick="showInner('u1','s4',this)">Vocabulary List</button>
+    <button class="inner-btn" onclick="showInner('u1','s5',this)">Practice</button>
+  </div>
+
+  <!-- SCRIPT -->
+  <div id="u1-s1" class="inner-panel active">
+    <div class="sec">
+      <div class="sec-label">1-Minute Introduction Script</div>
+      <div class="timer"><span class="dot"></span>~120 words · 60 seconds at natural pace</div>
+      <div class="script-box">
+        <p><span class="stag">Opening</span>Hey! <span class="s-hl">Nice to meet you.</span> I'm [Name] — <span class="s-blue">just call me</span> [Nickname] if that's easier.</p>
+        <p><span class="stag">Origin</span>I'm from Kaohsiung — <span class="s-hl">it's in the south of</span> Taiwan. <span class="s-blue">I've lived here my whole life</span>, though I'd love to travel more someday.</p>
+        <p><span class="stag">Work</span>For work, <span class="s-blue">I'm in education</span> — I teach English to adults. <span class="s-hl">It keeps me pretty busy</span>, but I really enjoy it.</p>
+        <p><span class="stag">Hobbies</span><span class="s-blue">When it comes to</span> hobbies, <span class="s-blue">I'm really into</span> cooking and photography. <span class="s-hl">I spend a lot of my free time</span> trying out new recipes.</p>
+        <p><span class="stag">Food</span><span class="s-blue">I'm a huge fan of</span> Japanese food — ramen especially. <span class="s-hl">I could honestly eat it every day.</span> <span class="s-blue">That said</span>, I'm <span class="s-blue">not really into</span> super spicy food — <span class="s-blue">it's just not my thing.</span></p>
+        <p><span class="stag">Daily Life</span>In terms of my daily life, <span class="s-blue">I'm a bit of a night owl</span> — I usually <span class="s-hl">wind down</span> by watching shows or reading before bed.</p>
+        <p><span class="stag">Closing</span><span class="s-hl">Anyway, that's a little about me.</span> <span class="s-blue">I'd love to hear about you too!</span></p>
+      </div>
+      <div style="display:flex;gap:14px;margin-top:12px;flex-wrap:wrap">
+        <span style="font-size:12px;color:var(--muted)"><span style="background:#fff3cd;padding:2px 6px;border-radius:3px;font-weight:600;color:#7a5200">yellow</span> = natural expression worth memorising</span>
+        <span style="font-size:12px;color:var(--muted)"><span style="background:#d4edff;padding:2px 6px;border-radius:3px;font-weight:600;color:#1a3a5c">blue</span> = upgrade from basic English (see Vocab Upgrade tab)</span>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Script Breakdown</div>
+      <table>
+        <tr><th>Section</th><th>Key Expression</th><th>Why It Sounds Natural</th></tr>
+        <tr><td>Opening</td><td>Just call me [name]</td><td>More casual & friendly than "My name is"</td></tr>
+        <tr><td>Origin</td><td>in the south of Taiwan</td><td>Gives context; native speakers add location detail</td></tr>
+        <tr><td>Work</td><td>I'm in education</td><td>Professional; avoids stiff "I am a teacher"</td></tr>
+        <tr><td>Hobbies</td><td>I'm really into…</td><td>More energetic than "I like"; shows enthusiasm</td></tr>
+        <tr><td>Food likes</td><td>I could honestly eat it every day</td><td>Vivid & relatable; native speakers exaggerate for emphasis</td></tr>
+        <tr><td>Food dislikes</td><td>Not my thing / not really into</td><td>Polite but clear; avoids blunt "I hate"</td></tr>
+        <tr><td>Daily life</td><td>night owl / wind down</td><td>Common idioms every native speaker uses</td></tr>
+        <tr><td>Closing</td><td>I'd love to hear about you</td><td>Shows interest; keeps conversation going</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SENTENCE PATTERNS -->
+  <div id="u1-s2" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Name</div>
+      <div class="card">
+        <div class="pattern-row"><span class="pfm">I'm <span class="fill">[name]</span>.</span><span class="pex">I'm Sarah. — most natural opener</span></div>
+        <div class="pattern-row"><span class="pfm">Just call me <span class="fill">[nickname]</span>.</span><span class="pex">Just call me Jen. — friendly & relaxed</span></div>
+        <div class="pattern-row"><span class="pfm">You can call me <span class="fill">[name]</span>.</span><span class="pex">You can call me Mike.</span></div>
+        <div class="pattern-row"><span class="pfm">People call me <span class="fill">[nickname]</span>.</span><span class="pex">People call me T.</span></div>
+      </div>
+      <div class="note">❌ Avoid starting with "My name is…" in casual conversation — it sounds like a textbook.</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Origin</div>
+      <div class="card">
+        <div class="pattern-row"><span class="pfm">I'm from <span class="fill">[city/country]</span>.</span><span class="pex">I'm from Kaohsiung.</span></div>
+        <div class="pattern-row"><span class="pfm">I'm from <span class="fill">[city]</span> — it's in the <span class="fill">[north/south]</span> of <span class="fill">[country]</span>.</span><span class="pex">I'm from Tainan — it's in the south of Taiwan.</span></div>
+        <div class="pattern-row"><span class="pfm">I grew up in <span class="fill">[place]</span>.</span><span class="pex">I grew up in Taipei.</span></div>
+        <div class="pattern-row"><span class="pfm">I'm originally from <span class="fill">[place]</span>, but I live in <span class="fill">[place]</span> now.</span><span class="pex">I'm originally from Hualien, but I live in Kaohsiung now.</span></div>
+        <div class="pattern-row"><span class="pfm">I've lived here my whole life.</span><span class="pex">When you've always lived in the same city.</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Work</div>
+      <div class="card">
+        <div class="pattern-row"><span class="pfm">I work as a <span class="fill">[job]</span>.</span><span class="pex">I work as a teacher / nurse / designer.</span></div>
+        <div class="pattern-row"><span class="pfm">I'm in <span class="fill">[field]</span>.</span><span class="pex">I'm in education / healthcare / finance / IT.</span></div>
+        <div class="pattern-row"><span class="pfm">I work in <span class="fill">[field]</span>.</span><span class="pex">I work in marketing / a salon.</span></div>
+        <div class="pattern-row"><span class="pfm">I run my own <span class="fill">[business]</span>.</span><span class="pex">I run my own tutoring business.</span></div>
+        <div class="pattern-row"><span class="pfm">I do <span class="fill">[job]</span> for a living.</span><span class="pex">I do photography for a living.</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Hobbies & Interests</div>
+      <div class="card">
+        <div class="pattern-row"><span class="pfm">I'm really into <span class="fill">[hobby]</span>.</span><span class="pex">I'm really into photography / cooking / hiking.</span></div>
+        <div class="pattern-row"><span class="pfm">I'm keen on <span class="fill">[activity]</span>.</span><span class="pex">I'm keen on travelling / learning new things.</span></div>
+        <div class="pattern-row"><span class="pfm">I'm a big fan of <span class="fill">[thing]</span>.</span><span class="pex">I'm a big fan of horror films.</span></div>
+        <div class="pattern-row"><span class="pfm">I spend a lot of time <span class="fill">[verb+ing]</span>.</span><span class="pex">I spend a lot of time cooking / reading.</span></div>
+        <div class="pattern-row"><span class="pfm">I'm obsessed with <span class="fill">[thing]</span>.</span><span class="pex">I'm obsessed with matcha anything.</span></div>
+        <div class="pattern-row"><span class="pfm"><span class="fill">[activity]</span> is my thing.</span><span class="pex">Cooking is my thing.</span></div>
+        <div class="pattern-row"><span class="pfm">I've been really into <span class="fill">[thing]</span> lately.</span><span class="pex">I've been really into yoga lately. — recent interest</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Food Likes & Dislikes</div>
+      <div class="two">
+        <div class="card">
+          <div class="card-label" style="color:var(--sage)">❤️ Likes</div>
+          <div class="pattern-row"><span class="pfm">I'm a huge fan of <span class="fill">[food]</span>.</span></div>
+          <div class="pattern-row"><span class="pfm">I could eat <span class="fill">[food]</span> every day.</span></div>
+          <div class="pattern-row"><span class="pfm">I can't get enough of <span class="fill">[food]</span>.</span></div>
+          <div class="pattern-row"><span class="pfm"><span class="fill">[food]</span> is my go-to.</span></div>
+          <div class="pattern-row"><span class="pfm">I'm obsessed with <span class="fill">[food]</span>.</span></div>
+        </div>
+        <div class="card">
+          <div class="card-label" style="color:var(--coral)">👎 Dislikes</div>
+          <div class="pattern-row"><span class="pfm">I'm not really into <span class="fill">[food]</span>.</span></div>
+          <div class="pattern-row"><span class="pfm">It's not really my thing.</span></div>
+          <div class="pattern-row"><span class="pfm">I'm not a fan of <span class="fill">[food]</span>.</span></div>
+          <div class="pattern-row"><span class="pfm">I tend to stay away from <span class="fill">[food]</span>.</span></div>
+          <div class="pattern-row"><span class="pfm">I can't stand <span class="fill">[food]</span>. <em style="color:var(--muted);font-size:11px">(stronger)</em></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Topic Connectors</div>
+      <div class="card">
+        <table>
+          <tr><th>Instead of</th><th>Try these</th><th>Example</th></tr>
+          <tr><td>And (x5 in a row)</td><td><strong>As for…</strong></td><td>As for hobbies, I'm really into cooking.</td></tr>
+          <tr><td>And</td><td><strong>When it comes to…</strong></td><td>When it comes to food, I love Japanese cuisine.</td></tr>
+          <tr><td>And</td><td><strong>In terms of…</strong></td><td>In terms of daily life, I'm pretty busy.</td></tr>
+          <tr><td>But</td><td><strong>That said,</strong></td><td>I love food. That said, I'm not into spicy things.</td></tr>
+          <tr><td>But</td><td><strong>Having said that,</strong></td><td>Having said that, I do try new things.</td></tr>
+          <tr><td>(ending)</td><td><strong>Anyway, that's a little about me.</strong></td><td>Natural way to close your introduction.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOCAB UPGRADE -->
+  <div id="u1-s3" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Questions — How to Ask Naturally</div>
+      <div class="swap-card">
+        <div class="swap-row"><span class="from">❌ What's your name?</span><span class="arr">→</span><span class="to">✅ <strong>What should I call you?</strong> <code>friendly & respectful</code></span></div>
+        <div class="swap-row"><span class="from">❌ What do you like?</span><span class="arr">→</span><span class="to">✅ <strong>What are you into?</strong> <code>casual & natural</code></span></div>
+        <div class="swap-row"><span class="from">❌ Do you like (food)?</span><span class="arr">→</span><span class="to">✅ <strong>Are you into (food)?</strong> / <strong>Are you a fan of…?</strong></span></div>
+        <div class="swap-row"><span class="from">❌ Where are you from?</span><span class="arr">→</span><span class="to">✅ <strong>Where are you from originally?</strong></span></div>
+        <div class="swap-row"><span class="from">❌ What is your job?</span><span class="arr">→</span><span class="to">✅ <strong>What do you do?</strong> / <strong>What do you do for work?</strong></span></div>
+        <div class="swap-row"><span class="from">❌ Do you have a hobby?</span><span class="arr">→</span><span class="to">✅ <strong>What do you get up to in your free time?</strong></span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Likes — Upgrade from "I like"</div>
+      <div class="swap-card">
+        <div class="swap-row"><span class="from">❌ I like cooking.</span><span class="arr">→</span><span class="to">✅ <strong>I'm really into cooking.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I like it very much.</span><span class="arr">→</span><span class="to">✅ <strong>I'm obsessed with it.</strong> / <strong>I'm a huge fan.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ My hobby is photography.</span><span class="arr">→</span><span class="to">✅ <strong>Photography is my thing.</strong> / <strong>I spend a lot of time doing photography.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I like hiking.</span><span class="arr">→</span><span class="to">✅ <strong>I'm keen on hiking.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I like ramen a lot.</span><span class="arr">→</span><span class="to">✅ <strong>I could honestly eat ramen every day.</strong></span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Dislikes — Sound Polite & Natural</div>
+      <div class="swap-card">
+        <div class="swap-row"><span class="from">❌ I don't like spicy food.</span><span class="arr">→</span><span class="to">✅ <strong>I'm not really into spicy food.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I don't like it.</span><span class="arr">→</span><span class="to">✅ <strong>It's not really my thing.</strong> / <strong>I'm not a fan.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I hate durian.</span><span class="arr">→</span><span class="to">✅ <strong>I can't stand durian.</strong> / <strong>Durian is definitely not my thing.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I don't eat fried food.</span><span class="arr">→</span><span class="to">✅ <strong>I tend to stay away from fried food.</strong></span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Work — Upgrade from "I am a..."</div>
+      <div class="swap-card">
+        <div class="swap-row"><span class="from">❌ I am a teacher.</span><span class="arr">→</span><span class="to">✅ <strong>I work as a teacher.</strong> / <strong>I'm in education.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I am a nurse.</span><span class="arr">→</span><span class="to">✅ <strong>I work in healthcare.</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I work at a company.</span><span class="arr">→</span><span class="to">✅ <strong>I work in [sales / IT / finance].</strong></span></div>
+        <div class="swap-row"><span class="from">❌ I am 25 years old.</span><span class="arr">→</span><span class="to">✅ <strong>I just turned 25.</strong> / <strong>I'm in my mid-twenties.</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOCABULARY LIST -->
+  <div id="u1-s4" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Key Vocabulary — Self Introduction</div>
+      <table>
+        <tr><th>Word / Phrase</th><th>POS</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><strong>originally</strong></td><td><span class="pos">adv.</span></td><td>from a particular place; at first</td><td>I'm originally from Taipei.</td></tr>
+        <tr><td><strong>currently</strong></td><td><span class="pos">adv.</span></td><td>at this time; now</td><td>I'm currently working as a teacher.</td></tr>
+        <tr><td><strong>field</strong></td><td><span class="pos">n.</span></td><td>an area of work or study</td><td>I work in the education field.</td></tr>
+        <tr><td><strong>freelance</strong></td><td><span class="pos">adj. / v.</span></td><td>working independently, not for one employer</td><td>I do some freelance photography.</td></tr>
+        <tr><td><strong>keen on</strong></td><td><span class="pos">adj. phrase</span></td><td>interested in; enthusiastic about</td><td>I'm keen on travelling.</td></tr>
+        <tr><td><strong>into</strong></td><td><span class="pos">prep.</span></td><td>(informal) interested in; liking</td><td>I'm really into cooking.</td></tr>
+        <tr><td><strong>obsessed</strong></td><td><span class="pos">adj.</span></td><td>extremely focused on or interested in something</td><td>I'm obsessed with matcha.</td></tr>
+        <tr><td><strong>go-to</strong></td><td><span class="pos">adj.</span></td><td>your usual or favourite choice</td><td>Ramen is my go-to comfort food.</td></tr>
+        <tr><td><strong>wind down</strong></td><td><span class="pos">phrasal v.</span></td><td>to relax after activity or at end of day</td><td>I wind down by reading before bed.</td></tr>
+        <tr><td><strong>night owl</strong></td><td><span class="pos">n. phrase</span></td><td>someone who stays up late and is active at night</td><td>I'm a bit of a night owl.</td></tr>
+        <tr><td><strong>morning person</strong></td><td><span class="pos">n. phrase</span></td><td>someone who is energetic and happy in the morning</td><td>I'm not really a morning person.</td></tr>
+        <tr><td><strong>get up to</strong></td><td><span class="pos">phrasal v.</span></td><td>to do (activities); what you spend time doing</td><td>What do you get up to on weekends?</td></tr>
+        <tr><td><strong>tend to</strong></td><td><span class="pos">v. phrase</span></td><td>usually do; have a habit of doing</td><td>I tend to sleep in on Sundays.</td></tr>
+        <tr><td><strong>for a living</strong></td><td><span class="pos">adv. phrase</span></td><td>as a job; to earn money</td><td>What do you do for a living?</td></tr>
+        <tr><td><strong>can't stand</strong></td><td><span class="pos">v. phrase</span></td><td>strongly dislike; hate</td><td>I can't stand cilantro.</td></tr>
+        <tr><td><strong>stay away from</strong></td><td><span class="pos">phrasal v.</span></td><td>to avoid; not eat or go near</td><td>I tend to stay away from fried food.</td></tr>
+        <tr><td><strong>keep (me) busy</strong></td><td><span class="pos">v. phrase</span></td><td>to take up a lot of time</td><td>Work keeps me pretty busy.</td></tr>
+        <tr><td><strong>on weekends</strong></td><td><span class="pos">adv. phrase</span></td><td>during weekends (Saturday/Sunday)</td><td>I like sleeping in on weekends.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div id="u1-s5" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Practice Questions</div>
+      <table>
+        <tr><th>#</th><th>Question</th><th>Pattern to Try</th></tr>
+        <tr><td>1</td><td>What should I call you?</td><td>Just call me… / You can call me…</td></tr>
+        <tr><td>2</td><td>Where are you from originally?</td><td>I'm from… — it's in the … of Taiwan.</td></tr>
+        <tr><td>3</td><td>What do you do for work?</td><td>I work as… / I'm in… / I work in…</td></tr>
+        <tr><td>4</td><td>What are you into in your free time?</td><td>I'm really into… / I spend a lot of time…</td></tr>
+        <tr><td>5</td><td>What's your go-to food when you're tired?</td><td>… is my go-to. / I'm a huge fan of…</td></tr>
+        <tr><td>6</td><td>Is there any food you can't stand?</td><td>I'm not really into… / It's not my thing.</td></tr>
+        <tr><td>7</td><td>Are you more of a morning person or a night owl?</td><td>I'm a bit of a… / I tend to…</td></tr>
+        <tr><td>8</td><td>How do you usually wind down after a long day?</td><td>I usually wind down by… / I tend to…</td></tr>
+      </table>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Fill in the Blanks — Build Your Own Script</div>
+      <div class="fill-box">
+        <p>Hey! Nice to meet you. I'm <span class="blank"></span> — just call me <span class="blank"></span>.</p>
+        <p>I'm from <span class="blank"></span> — it's in the <span class="blank"></span> of Taiwan.</p>
+        <p>For work, I'm in <span class="blank"></span> — I <span class="blank"></span>, which I really enjoy.</p>
+        <p>When it comes to hobbies, I'm really into <span class="blank"></span> and <span class="blank"></span>. I spend a lot of my free time <span class="blank"></span>.</p>
+        <p>I'm a huge fan of <span class="blank"></span> food — <span class="blank"></span> especially. I could honestly eat it every day. That said, I'm not really into <span class="blank"></span> — it's just not my thing.</p>
+        <p>In terms of daily life, I'm a bit of a <span class="blank"></span>. I usually wind down by <span class="blank"></span> before bed.</p>
+        <p>Anyway, that's a little about me. I'd love to hear about you too!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     UNIT 2 — RESTAURANT (LA BROCHETTE)
+═══════════════════════════════════════ -->
+<div id="u2" class="tab-panel">
+  <div class="inner-nav">
+    <button class="inner-btn active" onclick="showInner('u2','r1',this)">Dialogue</button>
+    <button class="inner-btn" onclick="showInner('u2','r2',this)">Lunch Menu</button>
+    <button class="inner-btn" onclick="showInner('u2','r3',this)">Dinner Menu</button>
+    <button class="inner-btn" onclick="showInner('u2','r4',this)">Drinks & Dessert</button>
+    <button class="inner-btn" onclick="showInner('u2','r5',this)">Vocabulary List</button>
+  </div>
+
+  <!-- DIALOGUE -->
+  <div id="u2-r1" class="inner-panel active">
+    <div class="sec">
+      <div class="sec-label">Restaurant Dialogue — La Brochette Style</div>
+      <div class="dialogue">
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">Good evening! <span class="d-hl">Welcome to</span> La Brochette. <span class="d-hl">Do you have a reservation?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest</span><div><span class="d-text">Yes, we do. <span class="d-hl">It's under</span> Johnson — <span class="d-hl">party of</span> two.</span><span class="d-note">party of two = 2人用餐</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">Perfect. <span class="d-hl">Right this way</span>, please. Here are your menus. Can I start you off with some water?</span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest</span><div><span class="d-text">Yes, please. <span class="d-hl">Still or sparkling?</span></span><span class="d-note">It's natural to ask back — shows confidence</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">We have both. <span class="d-hl">I'll give you a moment</span> to look at the menu.</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text"><span class="d-hl">Are you ready to order,</span> or do you need a few more minutes?</span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest</span><div><span class="d-text">I think we're ready. <span class="d-hl">What do you recommend?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">The short rib is our signature — it's been <span class="d-hl">braised</span> for eight hours. <span class="d-hl">It absolutely melts in your mouth.</span></span><span class="d-note">melts in your mouth = 入口即化</span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest</span><div><span class="d-text"><span class="d-hl">That sounds amazing.</span> I'll go with that. <span class="d-hl">Can I get</span> the grilled asparagus on the side?</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">Of course. <span class="d-hl">And for you?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest 2</span><div><span class="d-text">I'll have the salmon, please. <span class="d-hl">How is it prepared?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">It's pan-seared with shiitake mushrooms and a teriyaki glaze. <span class="d-hl">Really popular.</span></span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest 2</span><div><span class="d-text">Perfect. I'll <span class="d-hl">go with</span> that.</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">Lovely. <span class="d-hl">Any appetizers to start?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest</span><div><span class="d-text">Actually, yes — <span class="d-hl">we'll share</span> the beef sliders.</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text"><span class="d-hl">Great choice.</span> I'll put that in for you.</span></div></div>
+        <div class="d-line" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><span class="d-speaker g">Guest</span><div><span class="d-text"><span class="d-hl">Could we get the check, please?</span></span><span class="d-note">Also: "Can we get the bill?" (both work)</span></div></div>
+        <div class="d-line"><span class="d-speaker s">Server</span><div><span class="d-text">Of course! <span class="d-hl">Was everything all right?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker g">Guest</span><div><span class="d-text">It was <span class="d-hl">fantastic</span>, thank you. <span class="d-hl">Compliments to the chef!</span></span></div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Key Ordering Phrases</div>
+      <div class="card">
+        <table>
+          <tr><th>Situation</th><th>Native Speaker Phrase</th></tr>
+          <tr><td>Ordering</td><td>I'll have… / I'll go with… / Can I get…</td></tr>
+          <tr><td>Asking for recommendation</td><td>What do you recommend? / What's the most popular dish?</td></tr>
+          <tr><td>Asking how it's made</td><td>How is it prepared? / Is it grilled or fried?</td></tr>
+          <tr><td>Asking about ingredients</td><td>Does it come with…? / What's in it? / Is there any (allergen)?</td></tr>
+          <tr><td>Side dish</td><td>Can I get [side] on the side? / Can I substitute [X] for [Y]?</td></tr>
+          <tr><td>Sharing</td><td>We'll share… / Can we split…?</td></tr>
+          <tr><td>Needing more time</td><td>Can we have a few more minutes? / We're still deciding.</td></tr>
+          <tr><td>Asking for the bill</td><td>Could we get the check / bill? / Whenever you're ready.</td></tr>
+          <tr><td>Complimenting</td><td>This is delicious! / Compliments to the chef! / It was fantastic.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNCH MENU -->
+  <div id="u2-r2" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">La Brochette — Lunch Menu</div>
+      <div class="menu-section">
+        <h4>🍣 Sushi Bar — Specialty Rolls</h4>
+        <div class="menu-item"><div><div class="mi-name">La Brochette Roll</div><div class="mi-desc">Spicy tuna, avocado, crunch, spicy mayo, salmon on top</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Dragon Roll</div><div class="mi-desc">Grilled sea bass, cucumber, crunch, avocado on top</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">VIP Roll</div><div class="mi-desc">Mixed fish with mango, seared tuna, salmon, white fish, teriyaki & basil</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Lexington Roll</div><div class="mi-desc">Salmon, white tuna, julienne vegetables, masago</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Spicy Tuna / Salmon / Yellowtail / California Roll</div><div class="mi-desc">Classic maki options</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🥗 Soups & Salads</h4>
+        <div class="menu-item"><div><div class="mi-name">Frisée Aux Lardons</div><div class="mi-desc">Frisée greens, smoked brisket, poached egg, French vinaigrette</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Salade De Maison</div><div class="mi-desc">Baby mixed greens, vine tomatoes, radish, red onions</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Tuna Nicoise</div><div class="mi-desc">Baby arugula, avocado, grilled sweet onions, corn</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Salade Cesar</div><div class="mi-desc">Romaine, cherry tomatoes, croutons, Caesar dressing</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Soupe De Poulet</div><div class="mi-desc">Chicken bouillon, shredded chicken, mixed vegetables</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🍔 Small Plates & Sandwiches</h4>
+        <div class="menu-item"><div><div class="mi-name">Beef Sliders</div><div class="mi-desc">Prime ground beef, caramelized onions, kosher dills & secret sauce</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Côtes Tacos</div><div class="mi-desc">Chopped smoked brisket & guacamole</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Nems De Côtes Croisées</div><div class="mi-desc">Braised short rib spring rolls, Napa cabbage, BBQ aioli</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Steak Sandwich</div><div class="mi-desc">J.D onions, mushrooms, romaine, tomato, secret sauce</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">LB Prime Burger</div><div class="mi-desc">Angus prime blend, J.D. onions, tomato, secret sauce</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🥩 Mains & Steaks</h4>
+        <div class="menu-item"><div><div class="mi-name">Center Cut Ribeye</div><div class="mi-desc">Served with frizzled onions and grilled tomato</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Filet Mignon</div><div class="mi-desc">Served with frizzled onions and grilled tomato</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Scottish Saumon</div><div class="mi-desc">Salmon filet, shiitake mushrooms, quinoa, teriyaki glaze</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Poulet De Marseille</div><div class="mi-desc">Pan-seared chicken breast, wild mushrooms, potato purée</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">LB Risotto</div><div class="mi-desc">Short ribs, wild mushrooms, green peas, red wine demi-glace</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DINNER MENU -->
+  <div id="u2-r3" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">La Brochette — Dinner Menu</div>
+      <div class="menu-section">
+        <h4>🥩 Appetizers</h4>
+        <div class="menu-item"><div><div class="mi-name">Texas Travers De Côtes</div><div class="mi-desc">Four-hour braised ribs, smoked BBQ sauce, frizzled onions</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">La Brochette Sampler</div><div class="mi-desc">Nems, Petite Brochettes, Poulet Pané & Côtes Tacos</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Steak Tartare (Raw)</div><div class="mi-desc">Hand-chopped prime filet, mustard vinaigrette, bourbon, egg yolk, capers & toast points</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Eggplant Tian</div><div class="mi-desc">Crispy layers of eggplant with creamy babaganoush</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Carpaccio De Boeuf (Raw)</div><div class="mi-desc">Filet mignon, frisée greens, capers & French vinaigrette</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🍣 Sushi & Nigiri Entrées</h4>
+        <div class="menu-item"><div><div class="mi-name">Omakase</div><div class="mi-desc">Nigiri & sashimi combination — chef's selection</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Chirashi</div><div class="mi-desc">Assorted sashimi over sushi rice</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Sashimi Platter</div><div class="mi-desc">Tuna, super white tuna, salmon, yellowtail, whitefish</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Garden Roll</div><div class="mi-desc">Cucumber, carrot, tomato, avocado, nuda sauce</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🥩 Steaks & Chops</h4>
+        <div class="menu-item"><div><div class="mi-name">Prime Rib on the Bone "For Two"</div><div class="mi-desc">Frizzled onions, grilled tomato</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Prime of Prime</div><div class="mi-desc">Frizzled onions, grilled tomato</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Pepper Corn Prime Filet</div><div class="mi-desc">Frizzled onions, grilled tomato</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Center Cut Ribeye</div><div class="mi-desc">Frizzled onions, grilled tomato</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Côte De Veau</div><div class="mi-desc">Veal chops, root vegetables, pomme de terre, red wine demi-glace</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🐟 Seafood & Poultry</h4>
+        <div class="menu-item"><div><div class="mi-name">Montauk Thon</div><div class="mi-desc">Pan-seared Montauk tuna, steamed asparagus, ponzu-lemon sauce</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Scottish Saumon</div><div class="mi-desc">Scottish salmon filet, shiitake mushrooms, quinoa, teriyaki glaze</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Filet De Branzino</div><div class="mi-desc">Branzino filet, sautéed spinach, lemon beurre blanc</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">J.D. Côte Braise</div><div class="mi-desc">Eight-hour braised short rib, garlic potato purée, frizzled onions</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Free Range Poulet Rôti</div><div class="mi-desc">Free-range chicken, fingerling potatoes, haricot verts</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🥗 Side Dishes</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 0">
+          <span class="badge bt">Roasted Garlic Potato Purée</span>
+          <span class="badge bt">Sautéed Spinach</span>
+          <span class="badge bt">Grilled Asparagus</span>
+          <span class="badge bt">Idaho Frites</span>
+          <span class="badge bt">Sautéed Wild Mushrooms</span>
+          <span class="badge bt">Steamed Mixed Vegetables</span>
+          <span class="badge bt">Fingerling Potatoes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRINKS & DESSERT -->
+  <div id="u2-r4" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Drinks Menu</div>
+      <div class="menu-section">
+        <h4>🍹 Signature Cocktails</h4>
+        <div class="menu-item"><div><div class="mi-name">Mint Mojito</div><div class="mi-desc">Rum, club soda, simple syrup, lime juice, mint</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Espresso Martini</div><div class="mi-desc">Tito's vodka, double espresso liquor, simple syrup</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Lychee Martini</div><div class="mi-desc">Tito's vodka, lychee compote, lemon juice</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Chihuahua Old Fashioned</div><div class="mi-desc">Casamigos reposado, crème de cacao, agave, bitters</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Spicy Gin Gimlet</div><div class="mi-desc">Hendricks gin, chili pepper liquor, lime, simple syrup</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Caribbean Kiss</div><div class="mi-desc">Bacardi rum, double espresso liquor, amaretto</div></div></div>
+      </div>
+      <div class="menu-section">
+        <h4>🍷 Wine (by Glass)</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 0">
+          <span class="badge br">Baron Herzog Cabernet Sauvignon</span>
+          <span class="badge br">Psâgot Edom Cabernet Blend</span>
+          <span class="badge br">Teal Lake Shiraz</span>
+          <span class="badge br">Goose Bay Pinot Noir</span>
+          <span class="badge bb">Baron Herzog Chardonnay</span>
+          <span class="badge bb">Barkan Sauvignon Blanc</span>
+          <span class="badge bb">Bartenura Pinot Grigio</span>
+        </div>
+      </div>
+      <div class="menu-section">
+        <h4>🍺 Beer</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 0">
+          <span class="badge bo">Corona</span><span class="badge bo">Peroni</span>
+          <span class="badge bo">Blue Moon</span><span class="badge bo">Heineken</span><span class="badge bo">Amstel Light</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Dessert Menu</div>
+      <div class="menu-section">
+        <div class="menu-item"><div><div class="mi-name">Chocolate Lava Cake</div><div class="mi-desc">Classic molten chocolate cake with warm fudge center and vanilla ice cream</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Pecan Pie</div><div class="mi-desc">Sweet chewy pecan filling in a short crust shell, served with vanilla ice cream</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Apple Tart</div><div class="mi-desc">Caramelized apple, served with vanilla ice cream</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Strawberry Short Cake</div><div class="mi-desc">Sponge cake with fresh strawberries and whipped cream</div></div></div>
+        <div class="menu-item"><div><div class="mi-name">Sorbet or Ice Cream</div><div class="mi-desc">Assorted flavors — ask your server</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOCABULARY -->
+  <div id="u2-r5" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Restaurant Vocabulary</div>
+      <table>
+        <tr><th>Word / Phrase</th><th>POS</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><strong>reservation</strong></td><td><span class="pos">n.</span></td><td>advance booking for a table</td><td>Do you have a reservation?</td></tr>
+        <tr><td><strong>party of</strong></td><td><span class="pos">n. phrase</span></td><td>group of (number) people dining together</td><td>A table for a party of four, please.</td></tr>
+        <tr><td><strong>available</strong></td><td><span class="pos">adj.</span></td><td>free; not occupied</td><td>Is this table available?</td></tr>
+        <tr><td><strong>appetizer</strong></td><td><span class="pos">n.</span></td><td>small dish served before the main course</td><td>We'd like to start with an appetizer.</td></tr>
+        <tr><td><strong>entrée</strong></td><td><span class="pos">n.</span></td><td>main course (in American English)</td><td>What entrées do you recommend?</td></tr>
+        <tr><td><strong>side dish</strong></td><td><span class="pos">n.</span></td><td>food served alongside the main course</td><td>Can I get a side dish of asparagus?</td></tr>
+        <tr><td><strong>recommend</strong></td><td><span class="pos">v.</span></td><td>to suggest something as good or suitable</td><td>What do you recommend today?</td></tr>
+        <tr><td><strong>braised</strong></td><td><span class="pos">adj. / v.</span></td><td>slow-cooked in liquid at low heat</td><td>The short rib is braised for 8 hours.</td></tr>
+        <tr><td><strong>pan-seared</strong></td><td><span class="pos">adj.</span></td><td>cooked quickly in a hot pan to brown the surface</td><td>Pan-seared salmon with teriyaki glaze.</td></tr>
+        <tr><td><strong>medium rare</strong></td><td><span class="pos">adj.</span></td><td>steak doneness: pink and warm in the centre</td><td>I'd like my steak medium rare.</td></tr>
+        <tr><td><strong>well done</strong></td><td><span class="pos">adj.</span></td><td>steak doneness: fully cooked through</td><td>Can I get it well done?</td></tr>
+        <tr><td><strong>substitute</strong></td><td><span class="pos">v.</span></td><td>to replace one thing with another</td><td>Can I substitute fries for a salad?</td></tr>
+        <tr><td><strong>still / sparkling</strong></td><td><span class="pos">adj.</span></td><td>still = no gas / sparkling = carbonated water</td><td>Still or sparkling water?</td></tr>
+        <tr><td><strong>check / bill</strong></td><td><span class="pos">n.</span></td><td>the document showing what you owe</td><td>Could we get the check, please?</td></tr>
+        <tr><td><strong>melt in your mouth</strong></td><td><span class="pos">idiom</span></td><td>so tender it dissolves easily when eaten</td><td>This steak just melts in your mouth.</td></tr>
+        <tr><td><strong>go with</strong></td><td><span class="pos">phrasal v.</span></td><td>to choose; to decide on</td><td>I'll go with the salmon.</td></tr>
+        <tr><td><strong>on the side</strong></td><td><span class="pos">adv. phrase</span></td><td>served separately, not mixed with the main dish</td><td>Can I have the sauce on the side?</td></tr>
+        <tr><td><strong>compliments to the chef</strong></td><td><span class="pos">idiom</span></td><td>a way to say the food was excellent</td><td>Compliments to the chef — everything was perfect!</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     UNIT 3 — CAFÉ (ONYX COFFEE LAB)
+═══════════════════════════════════════ -->
+<div id="u3" class="tab-panel">
+  <div class="inner-nav">
+    <button class="inner-btn active" onclick="showInner('u3','c1',this)">Dialogue</button>
+    <button class="inner-btn" onclick="showInner('u3','c2',this)">Signature Blends</button>
+    <button class="inner-btn" onclick="showInner('u3','c3',this)">Single Origin</button>
+    <button class="inner-btn" onclick="showInner('u3','c4',this)">Roast Guide</button>
+    <button class="inner-btn" onclick="showInner('u3','c5',this)">Vocabulary List</button>
+  </div>
+
+  <!-- DIALOGUE -->
+  <div id="u3-c1" class="inner-panel active">
+    <div class="sec">
+      <div class="sec-label">Café Dialogue — Onyx Coffee Style</div>
+      <div class="dialogue">
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">Hey! <span class="d-hl">What can I get for you?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text">Hi! Um, <span class="d-hl">I'm not sure where to start</span> — it's my first time here.</span></div></div>
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">No worries! <span class="d-hl">Are you more of a</span> black coffee person, or do you prefer something with milk?</span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text">I usually go for lattes, but <span class="d-hl">I'm open to trying</span> something new.</span></div></div>
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">In that case, I'd <span class="d-hl">recommend</span> the Southern Weather — it's a moderate roast, really smooth, with notes of milk chocolate and plum. <span class="d-hl">Works great</span> as a pour-over or espresso.</span><span class="d-note">notes of = 帶有…的風味</span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text"><span class="d-hl">That sounds perfect.</span> I'll go with that. <span class="d-hl">Can I get it as</span> a pour-over?</span></div></div>
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">Absolutely. <span class="d-hl">What size?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text">Medium, please. <span class="d-hl">Oh, and</span> what's the difference between the Monarch and the Eclipse?</span></div></div>
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">Both are dark roasts, but the Monarch is <span class="d-hl">thicker and more syrupy</span> — kind of like a red wine. Eclipse is <span class="d-hl">more on the chocolatey side,</span> with a hint of smoked vanilla.</span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text">Interesting. <span class="d-hl">I'll stick with</span> the Southern Weather for now. <span class="d-hl">Can I get a name for the order?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">Yep! <span class="d-hl">What name should I put down?</span></span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text">It's Mei.</span></div></div>
+        <div class="d-line"><span class="d-speaker b">Barista</span><div><span class="d-text">Perfect, Mei. <span class="d-hl">That'll be ready in about 4 minutes.</span></span></div></div>
+        <div class="d-line"><span class="d-speaker c">Customer</span><div><span class="d-text">Thank you!</span></div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Key Café Phrases</div>
+      <div class="card">
+        <table>
+          <tr><th>Situation</th><th>Native Speaker Phrase</th></tr>
+          <tr><td>Ordering</td><td>Can I get a… / I'll have a… / I'll go with…</td></tr>
+          <tr><td>Not sure what to order</td><td>I'm not sure where to start. / What do you recommend?</td></tr>
+          <tr><td>Asking about flavour</td><td>What does it taste like? / What are the tasting notes?</td></tr>
+          <tr><td>Comparing options</td><td>What's the difference between X and Y?</td></tr>
+          <tr><td>Choosing brewing method</td><td>Can I get it as a pour-over / espresso / cold brew?</td></tr>
+          <tr><td>Customising</td><td>Can I get oat milk? / Can I get it iced? / Half-sweet, please.</td></tr>
+          <tr><td>Staying vs taking away</td><td>I'll have it here. / Actually, can I get that to go?</td></tr>
+          <tr><td>Deciding</td><td>I'll stick with… / I'll go with the… / Let me try the…</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE BLENDS -->
+  <div id="u3-c2" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Onyx Coffee Lab — Signature Blends</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Blends are crafted for consistent flavour year-round. Great for espresso, lattes, and everyday brewing.</p>
+      <div class="coffee-grid">
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/southernweather_500x.webp" alt="Southern Weather" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Southern Weather</div>
+            <div class="coffee-origin">Signature Blend · $21.50</div>
+            <div class="coffee-notes">Milk Chocolate · Plum · Candied Walnuts · Juicy & Citrus Finish</div>
+            <div class="coffee-tags"><span class="roast-tag roast-m">Moderate Roast</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/monarch_a49496c5-566d-4cbb-bb8a-02b3b2f86a86_500x.webp" alt="Monarch" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Monarch</div>
+            <div class="coffee-origin">Signature Blend · $21.50</div>
+            <div class="coffee-notes">Dark Chocolate · Molasses · Red Wine · Dried Berries · Thick & Syrupy</div>
+            <div class="coffee-tags"><span class="roast-tag roast-ed">Expressive Dark</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/geometry_500x.webp" alt="Geometry" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Geometry</div>
+            <div class="coffee-origin">Signature Blend · $22.50</div>
+            <div class="coffee-notes">Berries · Stone Fruit · Earl Grey · Honeysuckle · Round</div>
+            <div class="coffee-tags"><span class="roast-tag roast-ul">Ultra Light</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/tropicalweather_500x.webp" alt="Tropical Weather" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Tropical Weather</div>
+            <div class="coffee-origin">Signature Blend · $24.50</div>
+            <div class="coffee-notes">Mixed Berries · Sweet Tea · Raw Honey · Plum</div>
+            <div class="coffee-tags"><span class="roast-tag roast-m">Moderate Roast</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/eclipse_500x.webp" alt="Eclipse" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Eclipse</div>
+            <div class="coffee-origin">Signature Blend · $22.50</div>
+            <div class="coffee-notes">Baker's Chocolate · Burnt Sugar · Smoked Vanilla Bean</div>
+            <div class="coffee-tags"><span class="roast-tag roast-d">Dark Roast</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/coldbrew_70c4e094-95ad-4924-8e89-d0bdfb7f6d14_500x.webp" alt="Cold Brew" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Cold Brew Blend</div>
+            <div class="coffee-origin">Signature Blend · $21.50</div>
+            <div class="coffee-notes">Cocoa · Dates · Brown Sugar · Stone Fruit · Creamy</div>
+            <div class="coffee-tags"><span class="roast-tag roast-d">Dark Roast</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/power-nap_69f9a89a-a9b9-4556-878b-bdccb0438b72_500x.webp" alt="Power Nap" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Power Nap</div>
+            <div class="coffee-origin">Signature Blend · $24.50</div>
+            <div class="coffee-notes">Brown Sugar · Cocoa · Silky · Floral · Peach</div>
+            <div class="coffee-tags"><span class="roast-tag roast-ed">Expressive Dark</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/decaf_500x.webp" alt="Decaf" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Decaf Colombia Inzá</div>
+            <div class="coffee-origin">Decaf · Colombia · $24.50</div>
+            <div class="coffee-notes">Red Apple · Raw Sugar · Pear · Maple</div>
+            <div class="coffee-tags"><span class="roast-tag roast-ed">Expressive Dark</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE ORIGIN -->
+  <div id="u3-c3" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Onyx Coffee Lab — Single Origin</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Single-origin coffees come from one specific farm or region. Each has a unique flavour tied to its origin and processing method.</p>
+      <div class="coffee-grid">
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/ecuador_1c100b72-efb0-4a04-9182-bc4bf6fe867a_500x.webp" alt="Ecuador La Soledad" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Ecuador La Soledad Sidra "Wave"</div>
+            <div class="coffee-origin">Ecuador · $66</div>
+            <div class="coffee-notes">Strawberry · Red Grape · Vanilla · Mango</div>
+            <div class="coffee-tags"><span class="roast-tag roast-m">Moderate</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/colombia_77bca9e3-1c30-4f6c-9d9c-ca99884b82ae_500x.webp" alt="Colombia Jairo Arcila" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Colombia Jairo Arcila Rose Process</div>
+            <div class="coffee-origin">Colombia · $48</div>
+            <div class="coffee-notes">Rose · Grapefruit · Honey · Mango</div>
+            <div class="coffee-tags"><span class="roast-tag roast-m">Moderate</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/peru_cb75e089-b53c-410d-b243-c6a12aca82ae_500x.webp" alt="Peru La Margarita Geisha" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Peru La Margarita Geisha</div>
+            <div class="coffee-origin">Peru · $70</div>
+            <div class="coffee-notes">Jasmine · White Grape · Black Tea · Refined</div>
+            <div class="coffee-tags"><span class="roast-tag roast-l">Light</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/honduras_a531fcf0-e79e-41fa-b2dd-698a2c927ffb_500x.webp" alt="Honduras Geisha" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Honduras Marysabel & Moises Geisha</div>
+            <div class="coffee-origin">Honduras · $52</div>
+            <div class="coffee-notes">Meyer Lemon · Hibiscus · Cacao · Panela</div>
+            <div class="coffee-tags"><span class="roast-tag roast-ul">Ultra Light</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/rwanda_23344198-3fd9-44ad-a796-8f52627a2879_500x.webp" alt="Rwanda Kanzu Natural" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Rwanda Kanzu Station Natural</div>
+            <div class="coffee-origin">Rwanda · $28</div>
+            <div class="coffee-notes">Dried Apricot · Cantaloupe · Agave · Bittersweet Chocolate</div>
+            <div class="coffee-tags"><span class="roast-tag roast-l">Light</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/burundi_5d639e06-2446-47b6-95c6-ed3b40d9babe_500x.webp" alt="Burundi Campazi" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Burundi Campazi Natural</div>
+            <div class="coffee-origin">Burundi · $26</div>
+            <div class="coffee-notes">Grapefruit · Concord Grape · Honey · Butterscotch</div>
+            <div class="coffee-tags"><span class="roast-tag roast-m">Moderate</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/colombia_47f49d58-fc42-4b01-b4d0-a305d7e6d653_500x.webp" alt="Colombia Gabriel Castaño" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Colombia Gabriel Castaño</div>
+            <div class="coffee-origin">Colombia · $30</div>
+            <div class="coffee-notes">Grapefruit · Dried Apricot · Fig · Walnut</div>
+            <div class="coffee-tags"><span class="roast-tag roast-l">Light</span></div>
+          </div>
+        </div>
+        <div class="coffee-card">
+          <img src="https://onyxcoffeelab.com/cdn/shop/files/peru_6be91277-1fa1-4785-a487-6df569dceca9_500x.webp" alt="Peru San Martin" loading="lazy">
+          <div class="coffee-info">
+            <div class="coffee-name">Peru San Martin de Pangoa</div>
+            <div class="coffee-origin">Peru · $26</div>
+            <div class="coffee-notes">Cherry · Yellow Pear · White Tea · Caramel</div>
+            <div class="coffee-tags"><span class="roast-tag roast-l">Light</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROAST GUIDE -->
+  <div id="u3-c4" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Roast Level Guide</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label"><span class="roast-tag roast-ul" style="font-size:12px">Ultra Light</span></div>
+          <p style="font-size:13px;margin-top:6px">Lightly roasted — the bean's natural character shines. Expect bright, floral, tea-like flavours. High acidity, lighter body.</p>
+          <div class="note" style="margin-top:8px">Best for: Pour-over, AeroPress, filter brew</div>
+        </div>
+        <div class="card">
+          <div class="card-label"><span class="roast-tag roast-l" style="font-size:12px">Light</span></div>
+          <p style="font-size:13px;margin-top:6px">Fruit-forward, delicate sweetness. Notes of stone fruit, berries, citrus. Clean and bright.</p>
+          <div class="note" style="margin-top:8px">Best for: Pour-over, drip, cold brew</div>
+        </div>
+        <div class="card">
+          <div class="card-label"><span class="roast-tag roast-m" style="font-size:12px">Moderate</span></div>
+          <p style="font-size:13px;margin-top:6px">Balanced between origin character and roast flavour. Caramel sweetness, medium body. Most versatile roast.</p>
+          <div class="note" style="margin-top:8px">Best for: Espresso, pour-over, latte</div>
+        </div>
+        <div class="card">
+          <div class="card-label"><span class="roast-tag roast-d" style="font-size:12px">Dark</span></div>
+          <p style="font-size:13px;margin-top:6px">Bold, rich, lower acidity. Notes of chocolate, caramel, nuts. Roast flavour dominates.</p>
+          <div class="note" style="margin-top:8px">Best for: Espresso, cold brew, French press</div>
+        </div>
+        <div class="card">
+          <div class="card-label"><span class="roast-tag roast-ed" style="font-size:12px">Expressive Dark</span></div>
+          <p style="font-size:13px;margin-top:6px">Intensely roasted. Heavy body, thick, syrupy texture. Smoky-sweet notes, minimal acidity.</p>
+          <div class="note" style="margin-top:8px">Best for: Espresso, milk drinks (latte, cappuccino)</div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Brewing Methods</div>
+      <table>
+        <tr><th>Method</th><th>Description</th><th>Taste Profile</th><th>Best Roast</th></tr>
+        <tr><td><strong>Espresso</strong></td><td>Pressurised extraction, ~30ml concentrated shot</td><td>Intense, bold, thick crema</td><td>Moderate → Dark</td></tr>
+        <tr><td><strong>Pour-over</strong></td><td>Hot water poured slowly over grounds in paper filter</td><td>Clean, bright, highlights delicate flavours</td><td>Light → Moderate</td></tr>
+        <tr><td><strong>Cold Brew</strong></td><td>Grounds steeped in cold water for 12–24 hours</td><td>Smooth, low acid, naturally sweet</td><td>Dark</td></tr>
+        <tr><td><strong>French Press</strong></td><td>Coarse grounds steeped then pressed</td><td>Full body, rich, slightly gritty</td><td>Moderate → Dark</td></tr>
+        <tr><td><strong>AeroPress</strong></td><td>Air pressure pushes water through grounds quickly</td><td>Concentrated, versatile, espresso-like</td><td>Light → Moderate</td></tr>
+        <tr><td><strong>Drip / Filter</strong></td><td>Water drips through coffee grounds automatically</td><td>Consistent, clean, everyday coffee</td><td>Moderate</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- VOCABULARY -->
+  <div id="u3-c5" class="inner-panel">
+    <div class="sec">
+      <div class="sec-label">Café Vocabulary</div>
+      <table>
+        <tr><th>Word / Phrase</th><th>POS</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><strong>blend</strong></td><td><span class="pos">n.</span></td><td>a mix of beans from different origins for consistent flavour</td><td>Their signature blend is great for espresso.</td></tr>
+        <tr><td><strong>single-origin</strong></td><td><span class="pos">adj.</span></td><td>coffee from one specific farm, region, or country</td><td>This is a single-origin from Colombia.</td></tr>
+        <tr><td><strong>roast</strong></td><td><span class="pos">n. / v.</span></td><td>the level of heat applied to coffee beans; to heat beans</td><td>What roast do you prefer — light or dark?</td></tr>
+        <tr><td><strong>tasting notes</strong></td><td><span class="pos">n. phrase</span></td><td>flavour descriptions used to describe a coffee's taste</td><td>The tasting notes are milk chocolate and plum.</td></tr>
+        <tr><td><strong>notes of</strong></td><td><span class="pos">phrase</span></td><td>has flavours/hints of</td><td>It has notes of vanilla and dried fruit.</td></tr>
+        <tr><td><strong>acidity</strong></td><td><span class="pos">n.</span></td><td>the bright, sharp quality in coffee (like lemon)</td><td>Light roasts tend to have higher acidity.</td></tr>
+        <tr><td><strong>body</strong></td><td><span class="pos">n.</span></td><td>how heavy or thick the coffee feels in your mouth</td><td>Dark roasts have a fuller body.</td></tr>
+        <tr><td><strong>smooth</strong></td><td><span class="pos">adj.</span></td><td>without harsh or bitter taste; easy to drink</td><td>This is a really smooth cup of coffee.</td></tr>
+        <tr><td><strong>bold</strong></td><td><span class="pos">adj.</span></td><td>strong, rich, intense flavour</td><td>I prefer a bold coffee in the morning.</td></tr>
+        <tr><td><strong>pour-over</strong></td><td><span class="pos">n.</span></td><td>a manual brewing method using a filter and slow pour</td><td>Can I get it as a pour-over?</td></tr>
+        <tr><td><strong>espresso</strong></td><td><span class="pos">n.</span></td><td>concentrated coffee made with pressurised hot water</td><td>I'd like a double espresso, please.</td></tr>
+        <tr><td><strong>cold brew</strong></td><td><span class="pos">n.</span></td><td>coffee steeped in cold water over 12–24 hours</td><td>Their cold brew is incredibly smooth.</td></tr>
+        <tr><td><strong>decaf</strong></td><td><span class="pos">adj. / n.</span></td><td>decaffeinated — has most caffeine removed</td><td>Do you have a decaf option?</td></tr>
+        <tr><td><strong>syrupy</strong></td><td><span class="pos">adj.</span></td><td>thick, heavy texture like syrup</td><td>This dark roast has a thick, syrupy mouthfeel.</td></tr>
+        <tr><td><strong>floral</strong></td><td><span class="pos">adj.</span></td><td>has flower-like aroma or flavour</td><td>The light roast has a delicate, floral quality.</td></tr>
+        <tr><td><strong>to go</strong></td><td><span class="pos">adv. phrase</span></td><td>takeaway; to take out</td><td>Can I get that to go?</td></tr>
+        <tr><td><strong>for here</strong></td><td><span class="pos">adv. phrase</span></td><td>to drink in the café, not take away</td><td>I'll have it for here, thanks.</td></tr>
+        <tr><td><strong>open to</strong></td><td><span class="pos">adj. phrase</span></td><td>willing to try; not opposed to</td><td>I'm open to trying something new.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showInner(unit, id, btn) {
+  const panel = document.getElementById(unit);
+  panel.querySelectorAll('.inner-panel').forEach(p => p.classList.remove('active'));
+  panel.querySelectorAll('.inner-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(unit+'-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
